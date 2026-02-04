@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -55,23 +56,13 @@ fun MockUI(modifier: Modifier = Modifier) {
             Box(contentAlignment = Alignment.Center) {
                 Text("Today's Theme", modifier = Modifier, fontWeight = FontWeight.Bold, color = Color.Gray)
             }
-            Box(modifier = modifier,
-                contentAlignment = Alignment.CenterEnd
-                ) {
-                Box(modifier = modifier.padding(end = 10.dp),
-                    contentAlignment = Alignment.CenterStart) {
-                    Image(
-                        modifier = Modifier.size(30.dp),
-                        painter = painterResource(id = R.drawable.img_6),
-                        contentDescription = null
+            Image(
+                modifier = Modifier.size(30.dp),
+                painter = painterResource(id = R.drawable.img_6),
+                contentDescription = null
 
-                    )
-                }
-                Box(modifier = modifier,
-                    contentAlignment = Alignment.CenterEnd) {
-                    Text("0")
-                }
-            }
+            )
+            Text("0")
         }
         Row() {
         Text(theme, modifier = Modifier.padding(
@@ -79,11 +70,14 @@ fun MockUI(modifier: Modifier = Modifier) {
             }
         Row(modifier = Modifier
             .fillMaxWidth(0.95f)
+            .fillMaxHeight(.4f)
             .padding(15.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = {},
-                    modifier = Modifier.size(160.dp, 250.dp),
-                    shape = RoundedCornerShape (12.dp),
+            Column(modifier = Modifier.fillMaxWidth(0.5f)) {
+                OutlinedButton(
+                    onClick = {},
+                    modifier = Modifier,
+                    shape = RoundedCornerShape(12.dp),
                     colors = ButtonColors(
                         Color.Green,
                         contentColor = Color.Black,
@@ -93,144 +87,167 @@ fun MockUI(modifier: Modifier = Modifier) {
                     contentPadding = PaddingValues(
                         horizontal = 24.dp,
                         vertical = 12.dp
-                    )) {
-                Column() {
-                    Box(modifier = Modifier,
-                        contentAlignment = Alignment.Center) {
-                        Image(
-                            modifier = Modifier.size(170.dp),
-                            painter = painterResource(id = R.drawable.img_4),
-                            contentDescription = null
+                    )
+                ) {
+                    Column() {
+                        Box(
+                            modifier = Modifier,
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                modifier = Modifier.size(170.dp),
+                                painter = painterResource(id = R.drawable.img_4),
+                                contentDescription = null
 
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.BottomStart
-                    ) {
-                        Text(
-                            text = "This or That",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            modifier = Modifier.padding(bottom = 15.dp)
-                        )
-                        Text("Pick a side", color = Color.Gray)
+                            )
+                        }
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.BottomStart
+                        ) {
+                            Text(
+                                text = "This or That",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 20.sp,
+                                modifier = Modifier.padding(bottom = 15.dp)
+                            )
+                            Text("Pick a side", color = Color.Gray)
+                        }
                     }
                 }
             }
-            OutlinedButton(onClick = {},
-                modifier = Modifier.size(260.dp, 250.dp),
-                shape = RoundedCornerShape (12.dp),
-                colors = ButtonColors(
-                    Color.Yellow,
-                    contentColor = Color.Black,
-                    disabledContainerColor = Color.Gray,
-                    disabledContentColor = Color.White
-                ),
-                contentPadding = PaddingValues(
-                    horizontal = 24.dp,
-                    vertical = 12.dp
-                )) {
-                Column() {
-                    Box(modifier = Modifier,
-                        contentAlignment = Alignment.Center) {
-                        Image(
-                            modifier = Modifier.size(170.dp),
-                            painter = painterResource(id = R.drawable.img_5),
-                            contentDescription = null
+            Column(modifier = Modifier.fillMaxWidth(1f)) {
+                OutlinedButton(
+                    onClick = {},
+                    modifier = Modifier,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonColors(
+                        Color.Yellow,
+                        contentColor = Color.Black,
+                        disabledContainerColor = Color.Gray,
+                        disabledContentColor = Color.White
+                    ),
+                    contentPadding = PaddingValues(
+                        horizontal = 24.dp,
+                        vertical = 12.dp
+                    )
+                ) {
+                    Column() {
+                        Box(
+                            modifier = Modifier,
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                modifier = Modifier.size(170.dp),
+                                painter = painterResource(id = R.drawable.img_5),
+                                contentDescription = null
 
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.BottomStart
-                    ) {
-                        Text(
-                            text = "Chrono",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            modifier = Modifier.padding(bottom = 15.dp)
-                        )
-                        Text("Order events", color = Color.Gray)
+                            )
+                        }
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.BottomStart
+                        ) {
+                            Text(
+                                text = "Chrono",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 20.sp,
+                                modifier = Modifier.padding(bottom = 15.dp)
+                            )
+                            Text("Order events", color = Color.Gray)
+                        }
                     }
                 }
             }
         }
         Row(modifier = Modifier
             .fillMaxWidth(0.95f)
+            .fillMaxHeight(0.6f)
             .padding(start = 15.dp, end = 15.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = {},
-                modifier = Modifier.size(160.dp, 250.dp),
-                shape = RoundedCornerShape (12.dp),
-                colors = ButtonColors(
-                    Color.Blue,
-                    contentColor = Color.Black,
-                    disabledContainerColor = Color.Gray,
-                    disabledContentColor = Color.White
-                ),
-                contentPadding = PaddingValues(
-                    horizontal = 24.dp,
-                    vertical = 12.dp
-                )) {
-                Column() {
-                    Box(modifier = Modifier,
-                        contentAlignment = Alignment.Center) {
-                        Image(
-                            modifier = Modifier.size(170.dp),
-                            painter = painterResource(id = R.drawable.img_2),
-                            contentDescription = null
+            Column(modifier = Modifier.fillMaxWidth(0.5f)) {
+                OutlinedButton(
+                    onClick = {},
+                    modifier = Modifier,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonColors(
+                        Color.Blue,
+                        contentColor = Color.Black,
+                        disabledContainerColor = Color.Gray,
+                        disabledContentColor = Color.White
+                    ),
+                    contentPadding = PaddingValues(
+                        horizontal = 24.dp,
+                        vertical = 12.dp
+                    )
+                ) {
+                    Column() {
+                        Box(
+                            modifier = Modifier,
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                modifier = Modifier.size(170.dp),
+                                painter = painterResource(id = R.drawable.img_2),
+                                contentDescription = null
 
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.BottomStart
-                    ) {
-                        Text(
-                            text = "Links",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            modifier = Modifier.padding(bottom = 15.dp)
-                        )
-                        Text("Connect Cards", color = Color.Gray)
+                            )
+                        }
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.BottomStart
+                        ) {
+                            Text(
+                                text = "Links",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 20.sp,
+                                modifier = Modifier.padding(bottom = 15.dp)
+                            )
+                            Text("Connect Cards", color = Color.Gray)
+                        }
                     }
                 }
             }
-            OutlinedButton(onClick = {},
-                modifier = Modifier.size(260.dp, 250.dp),
-                shape = RoundedCornerShape (12.dp),
-                colors = ButtonColors(
-                    Color.White,
-                    contentColor = Color.Black,
-                    disabledContainerColor = Color.Gray,
-                    disabledContentColor = Color.White
-                ),
-                contentPadding = PaddingValues(
-                    horizontal = 24.dp,
-                    vertical = 12.dp
-                )) {
-                Column() {
-                    Box(modifier = Modifier,
-                        contentAlignment = Alignment.Center) {
-                        Image(
-                            modifier = Modifier.size(170.dp),
-                            painter = painterResource(id = R.drawable.img_3),
-                            contentDescription = null
+            Column(modifier = Modifier.fillMaxWidth(1f)) {
+                OutlinedButton(
+                    onClick = {},
+                    modifier = Modifier,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonColors(
+                        Color.White,
+                        contentColor = Color.Black,
+                        disabledContainerColor = Color.Gray,
+                        disabledContentColor = Color.White
+                    ),
+                    contentPadding = PaddingValues(
+                        horizontal = 24.dp,
+                        vertical = 12.dp
+                    )
+                ) {
+                    Column() {
+                        Box(
+                            modifier = Modifier,
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                modifier = Modifier.size(170.dp),
+                                painter = painterResource(id = R.drawable.img_3),
+                                contentDescription = null
 
-                        )
-                    }
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.BottomStart
-                    ) {
-                        Text(
-                            text = "Knockout",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            modifier = Modifier.padding(bottom = 15.dp)
-                        )
-                        Text("Choose a winner", color = Color.Gray)
+                            )
+                        }
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.BottomStart
+                        ) {
+                            Text(
+                                text = "Knockout",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 20.sp,
+                                modifier = Modifier.padding(bottom = 15.dp)
+                            )
+                            Text("Choose a winner", color = Color.Gray)
+                        }
                     }
                 }
             }
@@ -252,14 +269,13 @@ fun MockUI(modifier: Modifier = Modifier) {
                 Text(text = "Invite friends")
             }
         }
-        Spacer(modifier = modifier.weight(1f))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.Center
         ) {
             options.forEach { option ->
                 Row(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier,
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center
                 ) {
@@ -272,37 +288,11 @@ fun MockUI(modifier: Modifier = Modifier) {
                 }
             }
         }
-        Text("Designed by Synjin Shanley", modifier = modifier.padding(bottom = 1.dp))
-
-
-    }
-}
-
-@Composable
-fun RadioButtonsSideBySide() {
-    val options = listOf("Option 1", "Option 2", "Option 3")
-    var selectedOption by remember { mutableStateOf(options[0]) }
-
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(16.dp)
-    ) {
-        options.forEach { option ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(
-                    selected = (option == selectedOption),
-                    onClick = { selectedOption = option }
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(option)
-            }
+        Row(modifier = Modifier.fillMaxHeight(1f)) {
+            Text("Designed by Synjin Shanley")
         }
     }
 }
-
 
 
 @Preview(showBackground = true)
