@@ -2,6 +2,7 @@ package edu.gvsu.cis.mockupui
 
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -19,9 +21,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,18 +46,37 @@ import edu.gvsu.cis.mockupui.ui.theme.MockupUITheme
 @Composable
 fun MockUI(modifier: Modifier = Modifier) {
     val theme: String = "Big Wigs"
+    val options = listOf("Today", "Archive", "Profile")
+    var selectedOption by remember { mutableStateOf(options[0]) }
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier
         .fillMaxSize()) {
-        Row(horizontalArrangement = Arrangement.SpaceAround, modifier = Modifier.fillMaxWidth(0.65f)) {
-            Text("Today's Theme", modifier = Modifier.padding(
-                top = 25.dp
-            )
-                , fontWeight = FontWeight.Bold, color = Color.Gray)
+        Row(horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth(0.95f)
+            .padding(top = 25.dp)) {
+            Box(contentAlignment = Alignment.Center) {
+                Text("Today's Theme", modifier = Modifier, fontWeight = FontWeight.Bold, color = Color.Gray)
+            }
+            Box(modifier = modifier,
+                contentAlignment = Alignment.CenterEnd
+                ) {
+                Box(modifier = modifier.padding(end = 10.dp),
+                    contentAlignment = Alignment.CenterStart) {
+                    Image(
+                        modifier = Modifier.size(30.dp),
+                        painter = painterResource(id = R.drawable.img_6),
+                        contentDescription = null
+
+                    )
+                }
+                Box(modifier = modifier,
+                    contentAlignment = Alignment.CenterEnd) {
+                    Text("0")
+                }
+            }
         }
+        Row() {
         Text(theme, modifier = Modifier.padding(
-            vertical = 15.dp
-        )
-            , fontSize = 30.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif)
+            vertical = 15.dp), fontSize = 30.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Serif)
+            }
         Row(modifier = Modifier
             .fillMaxWidth(0.95f)
             .padding(15.dp),
@@ -68,17 +94,28 @@ fun MockUI(modifier: Modifier = Modifier) {
                         horizontal = 24.dp,
                         vertical = 12.dp
                     )) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.BottomStart
-                ) {
-                    Text(
-                        text = "This or That",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(bottom = 15.dp)
-                    )
-                    Text("Pick a side", color = Color.Gray)
+                Column() {
+                    Box(modifier = Modifier,
+                        contentAlignment = Alignment.Center) {
+                        Image(
+                            modifier = Modifier.size(170.dp),
+                            painter = painterResource(id = R.drawable.img_4),
+                            contentDescription = null
+
+                        )
+                    }
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.BottomStart
+                    ) {
+                        Text(
+                            text = "This or That",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp,
+                            modifier = Modifier.padding(bottom = 15.dp)
+                        )
+                        Text("Pick a side", color = Color.Gray)
+                    }
                 }
             }
             OutlinedButton(onClick = {},
@@ -94,17 +131,28 @@ fun MockUI(modifier: Modifier = Modifier) {
                     horizontal = 24.dp,
                     vertical = 12.dp
                 )) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.BottomStart
-                ) {
-                    Text(
-                        text = "Chrono",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(bottom = 15.dp)
-                    )
-                    Text("Order events", color = Color.Gray)
+                Column() {
+                    Box(modifier = Modifier,
+                        contentAlignment = Alignment.Center) {
+                        Image(
+                            modifier = Modifier.size(170.dp),
+                            painter = painterResource(id = R.drawable.img_5),
+                            contentDescription = null
+
+                        )
+                    }
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.BottomStart
+                    ) {
+                        Text(
+                            text = "Chrono",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp,
+                            modifier = Modifier.padding(bottom = 15.dp)
+                        )
+                        Text("Order events", color = Color.Gray)
+                    }
                 }
             }
         }
@@ -162,17 +210,28 @@ fun MockUI(modifier: Modifier = Modifier) {
                     horizontal = 24.dp,
                     vertical = 12.dp
                 )) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.BottomStart
-                ) {
-                    Text(
-                        text = "Knockout",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp,
-                        modifier = Modifier.padding(bottom = 15.dp)
-                    )
-                    Text("Choose a winner", color = Color.Gray)
+                Column() {
+                    Box(modifier = Modifier,
+                        contentAlignment = Alignment.Center) {
+                        Image(
+                            modifier = Modifier.size(170.dp),
+                            painter = painterResource(id = R.drawable.img_3),
+                            contentDescription = null
+
+                        )
+                    }
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.BottomStart
+                    ) {
+                        Text(
+                            text = "Knockout",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp,
+                            modifier = Modifier.padding(bottom = 15.dp)
+                        )
+                        Text("Choose a winner", color = Color.Gray)
+                    }
                 }
             }
         }
@@ -193,13 +252,58 @@ fun MockUI(modifier: Modifier = Modifier) {
                 Text(text = "Invite friends")
             }
         }
-
         Spacer(modifier = modifier.weight(1f))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            options.forEach { option ->
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    RadioButton(
+                        selected = (option == selectedOption),
+                        onClick = { selectedOption = option }
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(option)
+                }
+            }
+        }
         Text("Designed by Synjin Shanley", modifier = modifier.padding(bottom = 1.dp))
 
 
     }
 }
+
+@Composable
+fun RadioButtonsSideBySide() {
+    val options = listOf("Option 1", "Option 2", "Option 3")
+    var selectedOption by remember { mutableStateOf(options[0]) }
+
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(16.dp)
+    ) {
+        options.forEach { option ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = (option == selectedOption),
+                    onClick = { selectedOption = option }
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(option)
+            }
+        }
+    }
+}
+
+
 
 @Preview(showBackground = true)
 @Composable
